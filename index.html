@@ -1,327 +1,404 @@
-<!doctype html>
-<html lang="it">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f4f1">
-<meta name="description" content="ABBINA — A considered wardrobe.">
-<title>ABBINA — A considered wardrobe</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABBINA — Your Private Wardrobe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f5f4f1;--white:#fbfaf8;--ink:#171715;--soft:#77756f;--line:#dedcd6;--grey:#eae8e2;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+:root {
+  --bg:#f7f6f2;
+  --ink:#191917;
+  --muted:#85847e;
+  --line:#e5e3dd;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#e6e5e1;color:var(--ink);font:13px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
 button,input,select{font:inherit}
-button{cursor:pointer;color:inherit}
-.app{width:min(100%,520px);min-height:100vh;margin:auto;background:var(--paper);padding-bottom:86px;box-shadow:0 0 55px #0000000a}
-header{height:78px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--paper)}
-.brand{font:500 27px/1 var(--sans);letter-spacing:7px}
-.brandline{font-size:7px;letter-spacing:2.4px;color:var(--soft);margin-top:7px}
-.headright{display:flex;align-items:center;gap:14px}
-.season{font-size:8px;letter-spacing:1.6px;color:var(--soft)}
-.avatar{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;background:transparent;font-size:10px}
-main{padding:25px 20px 34px}
-.page{display:none}
-.page.active{display:block}
-.eyebrow{font-size:8px;letter-spacing:2.1px;text-transform:uppercase;color:var(--soft);font-weight:600}
-h1{font:400 42px/1.02 var(--serif);letter-spacing:-1.3px;margin:12px 0}
-h2{font:400 26px/1.12 var(--serif);letter-spacing:-.4px;margin:0}
-h3{font:500 12px var(--sans);margin:0}
-.intro{font-size:11px;color:var(--soft);max-width:290px;line-height:1.7}
-.muted{color:var(--soft);font-size:10px}
-.topline{display:flex;justify-content:space-between;align-items:end;gap:10px}
-.textlink{border:0;background:none;padding:5px 0;border-bottom:1px solid var(--ink);font-size:8px;letter-spacing:1.3px;text-transform:uppercase}
-.chips{display:flex;gap:7px;overflow:auto;padding:17px 0 19px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.pill{white-space:nowrap;border:1px solid #c9c7c0;background:transparent;padding:9px 13px;font-size:8px;letter-spacing:1.1px;text-transform:uppercase}
-.pill.active{background:var(--ink);border-color:var(--ink);color:white}
-.feature{position:relative;background:var(--grey);height:390px;overflow:hidden}
-.feature img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72);transition:transform .7s}
-.feature:hover img{transform:scale(1.025)}
-.feature:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0008)}
-.featurecopy{position:absolute;z-index:1;left:18px;right:18px;bottom:18px;color:white}
-.featurecopy .eyebrow{color:#eee}
-.featurecopy strong{display:block;font:400 30px/1.08 var(--serif);margin:7px 0}
-.featurecopy small{font-size:7px;letter-spacing:1.8px}
-.section{margin-top:31px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.productgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px;margin-top:16px}
+button{cursor:pointer}
+header{
+  height:76px;padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--bg);z-index:5
+}
+.logo{font:500 29px var(--serif);letter-spacing:.23em}
+.subtitle{font-size:9px;letter-spacing:.2em;color:var(--muted)}
+.profile{border:1px solid #bbb;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 76px)}
+aside{padding:40px 22px;border-right:1px solid var(--line)}
+.nav{display:grid;gap:8px}
+.nav button{background:none;border:0;text-align:left;padding:13px;color:var(--muted);font-size:12px}
+.nav button.active{background:#eae8e1;color:var(--ink)}
+main{padding:42px 5%;min-width:0}
+.page{display:none}.page.active{display:block}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+.eyebrow{font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+h1{font:400 clamp(34px,4vw,53px)/1.1 var(--serif);margin:12px 0}
+.description{font-size:12px;color:var(--muted)}
+.primary{background:var(--ink);color:white;border:1px solid var(--ink);padding:13px 18px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.secondary{background:none;border:1px solid #bbb;padding:12px 17px;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.toolbar{border-block:1px solid var(--line);padding:16px 0;margin-bottom:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+.chip{background:none;border:1px solid transparent;padding:8px 10px;color:var(--muted);font-size:10px}
+.chip.active{border-color:#aaa;background:#eeede8;color:var(--ink)}
+.search{background:none;border:0;border-bottom:1px solid #bbb;padding:8px;outline:none;font-size:11px}
+.count{font-size:10px;color:var(--muted);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 15px}
 .product{min-width:0}
-.productphoto{position:relative;background:#e9e7e1;aspect-ratio:4/5;overflow:hidden}
-.productphoto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;filter:saturate(.76)}
-.product:hover img{transform:scale(1.035)}
-.productmeta{padding:9px 1px 0}
-.productname{font-size:10px;font-weight:600;letter-spacing:.1px}
-.productsub{font-size:9px;color:var(--soft);margin-top:3px}
-.productprice{font-size:9px;margin-top:5px}
-.label{position:absolute;top:9px;left:9px;background:var(--paper);padding:5px 7px;font-size:7px;letter-spacing:1.1px}
-.btn{width:100%;border:1px solid var(--ink);background:var(--ink);color:white;padding:15px 14px;font-size:8px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase}
-.btn.secondary{background:transparent;color:var(--ink)}
-.btnrow{display:flex;gap:8px}
-.btnrow .btn{flex:1}
-.rule{height:1px;background:var(--line);margin:23px 0}
-.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-.stat{padding:16px;background:#eeede9;border:1px solid #e4e2dc}
-.stat strong{display:block;font:400 32px var(--serif);margin:7px 0}
-.bar{height:2px;background:#d6d4ce;margin-top:10px}
-.bar span{height:100%;display:block;background:var(--ink)}
-.note{padding:13px 14px;background:#eeede9;border-left:2px solid var(--ink);font-size:9px;line-height:1.7;color:#555;margin-top:17px}
-.chat{height:340px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:16px 0}
-.bubble{max-width:88%;padding:12px 13px;font-size:10px;line-height:1.6}
-.bot{background:#eae8e2;align-self:flex-start}
-.user{background:var(--ink);color:white;align-self:flex-end}
-.chatrow{display:flex;gap:7px}
-.chatrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--white);padding:13px;font-size:10px}
-.chatrow button{width:45px;border:0;background:var(--ink);color:white;font-size:17px}
-nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:74px;background:#f8f7f4f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center}
-nav button{background:none;border:0;min-width:52px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#929089;font-size:7px;letter-spacing:.8px;text-transform:uppercase}
-nav button b{font:18px var(--serif)}
-nav button.active{color:var(--ink)}
-.modal{display:none;position:fixed;z-index:10;inset:0;background:#0008;align-items:center;justify-content:center;padding:18px}
-.modal.open{display:flex}
-.modalbox{width:min(440px,100%);max-height:86vh;overflow:auto;background:var(--paper);padding:23px}
-.close{float:right;border:0;background:none;font-size:24px;font-weight:200}
-.modalbox input,.modalbox select{width:100%;padding:12px;border:1px solid var(--line);background:white;margin:8px 0 15px;font-size:11px}
-.emptyphoto{aspect-ratio:4/5;background:#e9e7e1;display:grid;place-items:center;color:#aaa;font:34px var(--serif)}
-@media(min-width:700px){.app{margin:22px auto;min-height:calc(100vh - 44px)}nav{bottom:22px;border-bottom:1px solid var(--line)}}
-@media(max-width:370px){main{padding-left:15px;padding-right:15px}h1{font-size:37px}.feature{height:350px}nav button{min-width:45px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.photo{position:relative;aspect-ratio:3/4;background:#eae9e4;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product:hover img{transform:scale(1.04)}
+.heart{position:absolute;right:9px;top:9px;border:0;border-radius:50%;background:#fff;width:30px;height:30px;font-size:16px}
+.heart.saved{color:#a33}
+.product-info{padding-top:11px}
+.product-name{font-size:11px;margin-bottom:5px}
+.meta{font-size:10px;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.look img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.look h3{font:400 21px var(--serif);margin:12px 0 5px}
+.look p{font-size:10px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat{border:1px solid var(--line);padding:25px}
+.stat strong{font:400 38px var(--serif)}
+.stat span{display:block;color:var(--muted);font-size:10px;margin-top:8px;text-transform:uppercase;letter-spacing:.1em}
+.modal-bg{display:none;position:fixed;inset:0;background:#0007;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg);padding:28px;width:min(430px,100%)}
+.modal h2{font:400 27px var(--serif)}
+.modal label{display:block;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:15px 0 6px}
+.modal input,.modal select{width:100%;padding:12px;border:1px solid var(--line);background:white}
+.modal .primary{width:100%;margin-top:20px}
+.close{float:right;border:0;background:none;font-size:22px}
+.mobile{display:none}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;font-size:11px;opacity:0;transition:.2s;z-index:20}
+.toast.show{opacity:1}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+ .layout{display:block}aside{display:none}main{padding:30px 16px 90px}
+ header{height:65px;padding:0 17px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+ .hero{align-items:flex-start;flex-direction:column}
+ .toolbar{flex-direction:column}
+ .search{width:100%}
+ .looks{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:1fr 1fr}
+ .mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:12px 2px;z-index:6}
+ .mobile button{border:0;background:none;font-size:9px;color:var(--muted)}
+ .mobile button.active{color:var(--ink)}
+}
 </style>
 </head>
-<body><div class="app">
+<body>
+
 <header>
-<div><div class="brand">ABBINA</div><div class="brandline">A CONSIDERED WARDROBE</div></div>
-<div class="headright"><span class="season">MILANO · 01 / 26</span><button class="avatar" onclick="go('profilo')">E</button></div>
+  <div>
+    <div class="logo">ABBINA</div>
+    <div class="subtitle">A CONSIDERED WARDROBE</div>
+  </div>
+  <div class="profile">E</div>
 </header>
+
+<div class="layout">
+<aside>
+  <p class="eyebrow">YOUR SPACE</p>
+  <nav class="nav">
+    <button class="active" data-page="wardrobe">My Wardrobe</button>
+    <button data-page="outfits">Outfits</button>
+    <button data-page="ask">Ask Abbina</button>
+    <button data-page="missing">Missing Pieces</button>
+    <button data-page="insights">Wardrobe Insights</button>
+  </nav>
+</aside>
+
 <main>
 
-<section class="page active" id="look">
-<div class="eyebrow" id="date"></div>
-<h1>Vestirsi,<br>con intenzione.</h1>
-<p class="intro">Una selezione personale, costruita intorno a ciò che hai già.</p>
-<div class="chips" id="occasions">
-<button class="pill active" onclick="occasion(this,'Ufficio')">Ufficio</button>
-<button class="pill" onclick="occasion(this,'Cena')">Cena</button>
-<button class="pill" onclick="occasion(this,'Weekend')">Weekend</button>
-<button class="pill" onclick="occasion(this,'Everyday')">Everyday</button>
-</div>
-<div class="feature">
-<img id="lookimg" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1000&auto=format&fit=crop" alt="Giacca sartoriale">
-<div class="featurecopy">
-<div class="eyebrow">THE DAILY EDIT · <span id="occasion">UFFICIO</span></div>
-<strong id="looktitle">The art of tailoring</strong>
-<small>SELECTED FROM YOUR WARDROBE</small>
-</div>
-</div>
-<div class="section">
-<div class="sectionhead"><h2>Il look di oggi</h2><button class="textlink" onclick="nextLook()">Nuova selezione ↗</button></div>
-<p class="muted">Tre pezzi, infinite possibilità. Tutto parte dal tuo armadio.</p>
-<div class="productgrid">
-<article class="product"><div class="productphoto"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&auto=format&fit=crop" alt="Blazer nero"></div><div class="productmeta"><div class="productname">Blazer strutturato</div><div class="productsub">Nero · Lana</div></div></article>
-<article class="product"><div class="productphoto"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700&auto=format&fit=crop" alt="Pantaloni sartoriali"></div><div class="productmeta"><div class="productname">Pantalone wide-leg</div><div class="productsub">Antracite · Fluid</div></div></article>
-</div>
-</div>
-<div class="section">
-<div class="sectionhead"><h2>Una nota per te</h2><span class="eyebrow">01 / 03</span></div>
-<p class="intro">Prova a portare il blazer con una silhouette più morbida. Il contrasto rende il look più contemporaneo.</p>
-<button class="btn secondary" onclick="go('chiedi')">CHIEDI UN CONSIGLIO</button>
-</div>
+<section class="page active" id="wardrobe">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">THE PIECES YOU OWN</div>
+      <h1>Your wardrobe,<br>beautifully considered.</h1>
+      <p class="description">64 pieces · A little more intention, every day.</p>
+    </div>
+    <button class="primary" onclick="openModal()">＋ Add a piece</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="All">All</button>
+      <button class="chip" data-filter="Outerwear">Outerwear</button>
+      <button class="chip" data-filter="Tops">Tops</button>
+      <button class="chip" data-filter="Bottoms">Bottoms</button>
+      <button class="chip" data-filter="Dresses">Dresses</button>
+      <button class="chip" data-filter="Shoes">Shoes</button>
+      <button class="chip" data-filter="Bags">Bags</button>
+      <button class="chip" data-filter="Accessories">Accessories</button>
+    </div>
+    <input class="search" id="search" placeholder="Search your wardrobe...">
+  </div>
+
+  <div class="count" id="count"></div>
+  <div class="grid" id="products"></div>
 </section>
 
-<section class="page" id="armadio">
-<div class="eyebrow">THE WARDROBE ARCHIVE</div>
-<h1>Il tuo<br>guardaroba.</h1>
-<div class="topline"><p class="intro">Ogni capo al suo posto. Ogni acquisto con una ragione.</p><span style="font:26px var(--serif)">128</span></div>
-<div class="chips" id="filters">
-<button class="pill active" onclick="filter(this,'Tutti')">Tutti</button>
-<button class="pill" onclick="filter(this,'Top')">Top</button>
-<button class="pill" onclick="filter(this,'Pantaloni')">Pantaloni</button>
-<button class="pill" onclick="filter(this,'Giacche')">Giacche</button>
-<button class="pill" onclick="filter(this,'Scarpe')">Scarpe</button>
-<button class="pill" onclick="filter(this,'Borse')">Borse</button>
-</div>
-<div class="sectionhead"><h2>I tuoi capi</h2><button class="textlink" onclick="modal('upload')">+ Aggiungi</button></div>
-<div class="productgrid" id="wardrobe">
-<article class="product" data-cat="Giacche"><div class="productphoto"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&auto=format&fit=crop" alt="Blazer nero"><span class="label">MOST WORN</span></div><div class="productmeta"><div class="productname">Blazer nero</div><div class="productsub">€420 · 18 utilizzi</div><div class="productprice">€23,33 / UTILIZZO</div></div></article>
-<article class="product" data-cat="Pantaloni"><div class="productphoto"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700&auto=format&fit=crop" alt="Pantaloni neri"></div><div class="productmeta"><div class="productname">Pantalone wide-leg</div><div class="productsub">€190 · 24 utilizzi</div><div class="productprice">€7,92 / UTILIZZO</div></div></article>
-<article class="product" data-cat="Top"><div class="productphoto"><img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=700&auto=format&fit=crop" alt="Maglia chiara"></div><div class="productmeta"><div class="productname">Maglia in cashmere</div><div class="productsub">€260 · 9 utilizzi</div><div class="productprice">€28,89 / UTILIZZO</div></div></article>
-<article class="product" data-cat="Scarpe"><div class="productphoto"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700&auto=format&fit=crop" alt="Décolleté nere"></div><div class="productmeta"><div class="productname">Décolleté in pelle</div><div class="productsub">€290 · 11 utilizzi</div><div class="productprice">€26,36 / UTILIZZO</div></div></article>
-<article class="product" data-cat="Borse"><div class="productphoto"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700&auto=format&fit=crop" alt="Borsa in pelle"></div><div class="productmeta"><div class="productname">Borsa in pelle</div><div class="productsub">€550 · 41 utilizzi</div><div class="productprice">€13,41 / UTILIZZO</div></div></article>
-<article class="product" data-cat="Top"><div class="productphoto"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=700&auto=format&fit=crop" alt="Maglia in lana"></div><div class="productmeta"><div class="productname">Maglia essenziale</div><div class="productsub">€150 · 32 utilizzi</div><div class="productprice">€4,69 / UTILIZZO</div></div></article>
-</div>
-<div class="note">I capi e i valori presenti sono dimostrativi. Il guardaroba reale sarà composto dalle fotografie dei tuoi vestiti.</div>
+<section class="page" id="outfits">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">MADE FROM WHAT YOU OWN</div>
+      <h1>Outfits to come back to.</h1>
+      <p class="description">Thoughtful combinations for every occasion.</p>
+    </div>
+  </div>
+  <div class="looks">
+    <article class="look">
+      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85" alt="Neutral tailored coat product">
+      <h3>The everyday edit</h3><p>Soft tailoring · 5 pieces</p>
+    </article>
+    <article class="look">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=85" alt="Minimal fashion product">
+      <h3>After hours</h3><p>Modern classics · 4 pieces</p>
+    </article>
+    <article class="look">
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=85" alt="Elegant shoes product">
+      <h3>Quiet statement</h3><p>Clean lines · 4 pieces</p>
+    </article>
+  </div>
 </section>
 
-<section class="page" id="chiedi">
-<div class="eyebrow">YOUR PRIVATE STYLE DESK</div>
-<h1>Chiedi.</h1>
-<p class="intro">Un confronto sul tuo guardaroba, senza ripartire da zero.</p>
-<div class="chat" id="chat">
-<div class="bubble bot">Benvenuta. Posso aiutarti a trovare nuovi abbinamenti partendo dai capi che possiedi.</div>
-<div class="bubble bot">Per esempio: “Come posso rendere più elegante il mio look da ufficio?”</div>
-</div>
-<div class="chips">
-<button class="pill" onclick="ask('Come abbino il blazer nero?')">Abbina il blazer</button>
-<button class="pill" onclick="ask('Cosa indosso per una cena?')">Cena</button>
-<button class="pill" onclick="ask('Come uso di più i capi che ho?')">Riscopri i capi</button>
-</div>
-<div class="chatrow"><input id="message" placeholder="Scrivi al tuo armadio..." onkeydown="if(event.key==='Enter')send()"><button onclick="send()">↑</button></div>
-<p class="muted">ABBINA INTELLIGENCE · RISPOSTE DEMO</p>
+<section class="page" id="ask">
+  <div class="eyebrow">YOUR PERSONAL WARDROBE COMPANION</div>
+  <h1>Ask Abbina.</h1>
+  <p class="description">A fresh combination, a second opinion, or styling direction.</p>
+  <div style="max-width:650px;background:white;border:1px solid var(--line);padding:25px;margin-top:30px">
+    <p style="font:400 23px var(--serif)">“What should I wear when I want to feel put-together, without looking overdressed?”</p>
+    <input id="question" placeholder="Ask anything about your wardrobe..." style="width:75%;padding:12px;border:0;border-bottom:1px solid var(--line)">
+    <button class="primary" onclick="ask()">Send</button>
+    <p id="reply" class="description" style="margin-top:20px"></p>
+  </div>
 </section>
 
-<section class="page" id="manca">
-<div class="eyebrow">BUY LESS. CHOOSE WELL.</div>
-<h1>Cosa<br>manca?</h1>
-<p class="intro">Una selezione ragionata. Solo quando il tuo guardaroba ne ha davvero bisogno.</p>
-<div class="feature" style="height:270px;margin-top:20px">
-<img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=900&auto=format&fit=crop" alt="Scarpe nere in pelle">
-<div class="featurecopy"><div class="eyebrow">A CONSIDERED ADDITION</div><strong>La scelta giusta, non di più.</strong><small>FIRST, SHOP YOUR WARDROBE</small></div>
-</div>
-<div class="section">
-<div class="eyebrow">POTENTIAL WARDROBE GAP</div>
-<h2>Uno stivale nero essenziale</h2>
-<p class="intro">Un modello pulito, da indossare con pantaloni sartoriali, denim e abiti. Prima di acquistare, la keeper verifica che non esista già un'alternativa nel tuo armadio.</p>
-<div class="productgrid">
-<article class="product"><div class="productphoto"><img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=700&auto=format&fit=crop" alt="Stivale nero in pelle"><span class="label">PRE-LOVED</span></div><div class="productmeta"><div class="productname">Stivale in pelle</div><div class="productsub">Second-hand · €95</div></div></article>
-<article class="product"><div class="productphoto"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700&auto=format&fit=crop" alt="Scarpa nera minimal"></div><div class="productmeta"><div class="productname">Silhouette essenziale</div><div class="productsub">Second-hand · €120</div></div></article>
-</div>
-</div>
-<button class="btn section" onclick="modal('keeper')">PARLA CON LA TUA KEEPER</button>
+<section class="page" id="missing">
+  <div class="eyebrow">BUY LESS, CHOOSE WELL</div>
+  <h1>Only what is missing.</h1>
+  <p class="description">Considered suggestions to make more of the pieces you already own.</p>
+  <div class="looks" style="margin-top:28px">
+    <article class="look">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85" alt="Leather handbag product">
+      <h3>A versatile everyday bag</h3><p>Explore pre-loved first.</p>
+    </article>
+    <article class="look">
+      <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85" alt="Leather footwear product">
+      <h3>A refined flat</h3><p>One thoughtful addition.</p>
+    </article>
+    <article class="look">
+      <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=85" alt="Wardrobe staple product">
+      <h3>The perfect layer</h3><p>Timeless and versatile.</p>
+    </article>
+  </div>
 </section>
 
-<section class="page" id="inuso">
-<div class="eyebrow">THE WARDROBE REPORT</div>
-<h1>Più utilizzo.<br>Meno sprechi.</h1>
-<p class="intro">Il valore del tuo armadio non è in quanti capi contiene, ma in quanti ne vivi davvero.</p>
-<div class="statgrid">
-<div class="stat"><div class="eyebrow">IN ROTAZIONE</div><strong>68%</strong><span class="muted">87 di 128 capi</span><div class="bar"><span style="width:68%"></span></div></div>
-<div class="stat"><div class="eyebrow">DA RISCOPRIRE</div><strong>12</strong><span class="muted">Capi poco utilizzati</span><div class="bar"><span style="width:10%"></span></div></div>
-<div class="stat"><div class="eyebrow">COST PER WEAR</div><strong>€14</strong><span class="muted">Media per utilizzo</span></div>
-<div class="stat"><div class="eyebrow">LOOK CREATI</div><strong>34</strong><span class="muted">Questo mese</span></div>
-</div>
-<div class="section">
-<div class="eyebrow">TIME TO REDISCOVER</div>
-<h2>Un capo da ritrovare.</h2>
-<div class="productgrid">
-<article class="product"><div class="productphoto"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&auto=format&fit=crop" alt="Blazer nero"></div><div class="productmeta"><div class="productname">Blazer nero</div><div class="productsub">Ultimo utilizzo · 94 giorni fa</div></div></article>
-</div>
-<p class="intro">C'è un motivo per cui non lo indossi? Troviamo insieme una soluzione.</p>
-<button class="btn secondary" onclick="modal('forgot')">RISCOPRI QUESTO CAPO</button>
-</div>
-<button class="btn section" onclick="modal('keeper')">PRENOTA IL CAMBIO STAGIONE</button>
+<section class="page" id="insights">
+  <div class="eyebrow">A MORE INTENTIONAL WARDROBE</div>
+  <h1>Know what you wear.</h1>
+  <p class="description">Small insights that help every piece earn its place.</p>
+  <div class="stats" style="margin-top:30px">
+    <div class="stat"><strong>78%</strong><span>Wardrobe in rotation</span></div>
+    <div class="stat"><strong>42</strong><span>Pieces worn this season</span></div>
+    <div class="stat"><strong>16</strong><span>Pieces to rediscover</span></div>
+  </div>
 </section>
 
-<section class="page" id="profilo">
-<div class="eyebrow">YOUR PRIVATE ACCOUNT</div>
-<h1>Il tuo spazio.</h1>
-<div class="rule"></div>
-<h2>Emma</h2>
-<p class="muted">ABBINA MEMBER · MILANO</p>
-<div class="rule"></div>
-<button class="btn secondary" onclick="modal('keeper')">LA MIA WARDROBE KEEPER ↗</button>
-<div style="height:9px"></div>
-<button class="btn secondary" onclick="modal('membership')">LA MIA MEMBERSHIP ↗</button>
-<div class="note">ABBINA · A PRIVATE WARDROBE EXPERIENCE</div>
-</section>
 </main>
+</div>
 
-<nav>
-<button class="active" data-page="look" onclick="go('look')"><b>⌂</b>Look</button>
-<button data-page="armadio" onclick="go('armadio')"><b>▤</b>Armadio</button>
-<button data-page="chiedi" onclick="go('chiedi')"><b>✳</b>Chiedi</button>
-<button data-page="manca" onclick="go('manca')"><b>＋</b>Manca</button>
-<button data-page="inuso" onclick="go('inuso')"><b>◉</b>In uso</button>
+<nav class="mobile">
+<button class="active" data-page="wardrobe">▦<br>Wardrobe</button>
+<button data-page="outfits">◇<br>Outfits</button>
+<button data-page="ask">✳<br>Ask</button>
+<button data-page="missing">＋<br>Missing</button>
+<button data-page="insights">◌<br>Insights</button>
 </nav>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-<div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalbody"></div></div>
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>Add a piece</h2>
+    <label>Piece name</label>
+    <input id="newName" placeholder="e.g. Black tailored blazer">
+    <label>Category</label>
+    <select id="newCategory">
+      <option>Outerwear</option><option>Tops</option><option>Bottoms</option>
+      <option>Dresses</option><option>Shoes</option><option>Bags</option><option>Accessories</option>
+    </select>
+    <label>Colour</label>
+    <input id="newColor" placeholder="e.g. Black">
+    <label>Image URL</label>
+    <input id="newImage" placeholder="Paste an image URL">
+    <button class="primary" onclick="addPiece()">Add to my wardrobe</button>
+  </div>
 </div>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const $=id=>document.getElementById(id);
-let idx=0;
-const looks=[
-['The art of tailoring','https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1000&auto=format&fit=crop'],
-['A study in neutrals','https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=1000&auto=format&fit=crop'],
-['Less, but better','https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=1000&auto=format&fit=crop']
+const data=[
+["Sculpted wool coat","Outerwear","Charcoal"],
+["Double-breasted blazer","Outerwear","Black"],
+["Oversized leather jacket","Outerwear","Black"],
+["Longline trench coat","Outerwear","Stone"],
+["Cropped tweed jacket","Outerwear","Ivory"],
+["Soft cashmere coat","Outerwear","Camel"],
+["Structured blazer","Outerwear","Ivory"],
+["Padded short jacket","Outerwear","Black"],
+["Tailored waistcoat","Outerwear","Grey"],
+["Relaxed wool jacket","Outerwear","Brown"],
+["Silk shirt","Tops","Ivory"],
+["Poplin oversized shirt","Tops","White"],
+["Fine-knit top","Tops","Black"],
+["Cashmere crewneck","Tops","Oatmeal"],
+["Ribbed tank","Tops","White"],
+["Draped blouse","Tops","Black"],
+["Striped cotton shirt","Tops","Blue"],
+["Tweed sleeveless top","Tops","Cream"],
+["Sculptural jersey top","Tops","Black"],
+["Merino turtleneck","Tops","Grey"],
+["Wide-leg tailored trousers","Bottoms","Black"],
+["Straight-leg denim","Bottoms","Indigo"],
+["Pleated wool trousers","Bottoms","Grey"],
+["Relaxed linen trousers","Bottoms","Ecru"],
+["Barrel-leg jeans","Bottoms","Washed blue"],
+["Leather-look trousers","Bottoms","Black"],
+["Tailored shorts","Bottoms","Black"],
+["Fluid satin trousers","Bottoms","Chocolate"],
+["Slim cigarette trousers","Bottoms","Navy"],
+["Wide-leg denim","Bottoms","Ecru"],
+["Minimal slip dress","Dresses","Black"],
+["Tweed mini dress","Dresses","Ivory"],
+["Sculpted midi dress","Dresses","Black"],
+["Shirt dress","Dresses","Stone"],
+["Draped evening dress","Dresses","Chocolate"],
+["Knit column dress","Dresses","Grey"],
+["Little black dress","Dresses","Black"],
+["Fluid summer dress","Dresses","Cream"],
+["Pointed leather pumps","Shoes","Black"],
+["Ballet flats","Shoes","Black"],
+["Leather ankle boots","Shoes","Black"],
+["Minimal sneakers","Shoes","White"],
+["Sculptural heels","Shoes","Black"],
+["Knee-high boots","Shoes","Chocolate"],
+["Loafers","Shoes","Burgundy"],
+["Strappy sandals","Shoes","Nude"],
+["Mary Jane flats","Shoes","Black"],
+["Soft leather mules","Shoes","Brown"],
+["Quilted shoulder bag","Bags","Black"],
+["Structured top-handle bag","Bags","Burgundy"],
+["Soft leather tote","Bags","Chocolate"],
+["Mini evening bag","Bags","Black"],
+["East-west shoulder bag","Bags","Black"],
+["Woven leather clutch","Bags","Tan"],
+["Suede hobo bag","Bags","Taupe"],
+["Small vanity bag","Bags","Ivory"],
+["Leather belt","Accessories","Black"],
+["Silk scarf","Accessories","Ivory"],
+["Sculptural earrings","Accessories","Gold"],
+["Classic sunglasses","Accessories","Black"],
+["Minimal watch","Accessories","Silver"],
+["Cashmere scarf","Accessories","Grey"],
+["Leather gloves","Accessories","Black"],
+["Statement necklace","Accessories","Gold"]
 ];
-function go(p){
-document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
-document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
-window.scrollTo({top:0,behavior:'smooth'});
+
+const imageIds=[
+"photo-1591047139829-d91aecb6caea",
+"photo-1541099649105-f69ad21f3246",
+"photo-1551163943-3f6a855d1153",
+"photo-1543163521-1bf539c55dd2",
+"photo-1584917865442-de89df76afd3",
+"photo-1434389677669-e08b4cac3105",
+"photo-1608256246200-53e635b5b65f",
+"photo-1598033129183-c4f50c736f10",
+"photo-1594633312681-425c7b97ccd1",
+"photo-1598554747436-c9293d6a588f",
+"photo-1591369822096-ffd140ec948f",
+"photo-1596755094514-f87e34085b2c"
+];
+
+let pieces=data.map((x,i)=>({
+ id:i+1,name:x[0],category:x[1],color:x[2],
+ image:`https://images.unsplash.com/${imageIds[i%imageIds.length]}?auto=format&fit=crop&w=800&q=85`,
+ saved:false
+}));
+let filter="All";
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=pieces.filter(p=>(filter==="All"||p.category===filter)&&
+ (p.name+" "+p.color+" "+p.category).toLowerCase().includes(q));
+ document.getElementById("count").textContent=`Showing ${list.length} of ${pieces.length} pieces`;
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+ <div class="photo">
+ <img loading="lazy" src="${p.image}" alt="${p.name} product photograph">
+ <button class="heart ${p.saved?"saved":""}" onclick="toggleSave(${p.id})">${p.saved?"♥":"♡"}</button>
+ </div>
+ <div class="product-info">
+ <div class="product-name">${p.name}</div>
+ <div class="meta">${p.category} · ${p.color}</div>
+ </div></article>`).join(""):`<div class="empty">No pieces found.</div>`;
 }
-function occasion(b,o){
-document.querySelectorAll('#occasions button').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');
-$('occasion').textContent=o.toUpperCase();
-idx=o==='Cena'?1:o==='Weekend'?2:0;
-setLook();
+function toggleSave(id){
+ const p=pieces.find(x=>x.id===id);p.saved=!p.saved;render();
+ toast(p.saved?"Saved to favourites.":"Removed from favourites.");
 }
-function nextLook(){idx=(idx+1)%looks.length;setLook()}
-function setLook(){$('looktitle').textContent=looks[idx][0];$('lookimg').src=looks[idx][1]}
-function filter(b,c){
-document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');
-document.querySelectorAll('#wardrobe .product').forEach(x=>x.style.display=c==='Tutti'||x.dataset.cat===c?'block':'none');
+document.getElementById("filters").addEventListener("click",e=>{
+ const b=e.target.closest("[data-filter]");if(!b)return;
+ filter=b.dataset.filter;
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));
+ render();
+});
+document.getElementById("search").addEventListener("input",render);
+
+function navigate(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
+ document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function ask(q){$('message').value=q;send()}
-function send(){
-const q=$('message').value.trim();
-if(!q)return;
-const chat=$('chat');
-const u=document.createElement('div');
-u.className='bubble user';
-u.textContent=q;
-chat.append(u);
-$('message').value='';
-const a=document.createElement('div');
-a.className='bubble bot';
-const s=q.toLowerCase();
-a.textContent=s.includes('blazer')?'Prova il blazer con il pantalone wide-leg e una scarpa essenziale. Per il weekend, sostituisci il pantalone con un denim pulito.':s.includes('cena')?'Partirei dal blazer nero, aggiungendo un top essenziale e una scarpa dalla linea pulita.':s.includes('riscopri')?'Scegli un capo che non indossi da tempo e chiediti perché: vestibilità, manutenzione o semplicemente mancanza di idee. Possiamo partire da lì.':'Nel prototipo posso suggerirti abbinamenti dimostrativi. Nella versione completa, le risposte saranno basate sui capi che hai catalogato.';
-chat.append(a);
-chat.scrollTop=chat.scrollHeight;
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+
+function openModal(){document.getElementById("modalBg").classList.add("open")}
+function closeModal(){document.getElementById("modalBg").classList.remove("open")}
+function addPiece(){
+ const name=document.getElementById("newName").value.trim();
+ if(!name){toast("Please add a piece name.");return}
+ const image=document.getElementById("newImage").value.trim();
+ pieces.unshift({
+  id:Date.now(),name,
+  category:document.getElementById("newCategory").value,
+  color:document.getElementById("newColor").value.trim()||"Unspecified",
+  image:image||pieces[0].image,saved:false
+ });
+ document.getElementById("newName").value="";
+ document.getElementById("newColor").value="";
+ document.getElementById("newImage").value="";
+ closeModal();filter="All";
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));
+ navigate("wardrobe");render();toast("Piece added.");
 }
-function modal(k){
-const m=$('modalbody');
-const data={
-keeper:`<div class="eyebrow">THE HUMAN TOUCH</div><h1>La tua wardrobe keeper.</h1><p class="intro">Una professionista dedicata al tuo guardaroba, con un servizio personale a casa tua.</p><div class="rule"></div><h2>Wardrobe experience</h2><p class="muted">Prima visita · €590<br>Membership annuale · €800<br>Milano · Su appuntamento</p><button class="btn" onclick="booking()">RICHIEDI UN APPUNTAMENTO</button>`,
-upload:`<div class="eyebrow">THE WARDROBE ARCHIVE</div><h1>Aggiungi un capo.</h1><p class="intro">Inserisci un nome per simulare l'aggiunta al guardaroba.</p><input id="newname" placeholder="Es. Blazer color crema"><button class="btn" onclick="addItem()">SALVA NEL MIO ARMADIO</button>`,
-forgot:`<div class="eyebrow">THE 90-DAY QUESTION</div><h1>Perché non lo metti?</h1><p class="muted">Blazer nero · Ultimo utilizzo 94 giorni fa</p><div class="chips" style="flex-wrap:wrap"><button class="pill" onclick="reason('fit')">Non mi sta più</button><button class="pill" onclick="reason('repair')">È rovinato</button><button class="pill" onclick="reason('style')">Non so abbinarlo</button><button class="pill" onclick="reason('sell')">Non mi piace più</button></div><div id="reasonresult"></div>`,
-membership:`<div class="eyebrow">YOUR MEMBERSHIP</div><h1>Il tuo armadio,<br>sempre seguito.</h1><h2>€800 / anno</h2><p class="intro">Supporto continuativo · Aggiornamento stagionale · Gestione del guardaroba · Consigli personalizzati.</p>`
-};
-m.innerHTML=data[k]||data.keeper;
-$('modal').classList.add('open');
+function ask(){
+ const q=document.getElementById("question").value.trim();
+ if(!q){toast("Write a question first.");return}
+ document.getElementById("reply").textContent="Your question is ready for your wardrobe consultation. Personalised AI styling requires an AI connection.";
+ document.getElementById("question").value="";
 }
-function closeModal(){$('modal').classList.remove('open')}
-function reason(r){
-const t={fit:'Possiamo valutare una modifica con una sarta.',repair:'La keeper può aiutarti a trovare un servizio di riparazione.',style:'Creiamo nuovi abbinamenti usando ciò che possiedi.',sell:'Possiamo valutare la rivendita, sempre con la tua approvazione.'};
-$('reasonresult').innerHTML='<div class="note">'+t[r]+'</div>';
+let timer;
+function toast(message){
+ const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");
+ clearTimeout(timer);timer=setTimeout(()=>t.classList.remove("show"),2200);
 }
-function addItem(){
-const n=$('newname').value.trim();
-if(!n){$('newname').focus();return}
-const el=document.createElement('article');
-el.className='product';
-el.dataset.cat='Top';
-el.innerHTML='<div class="emptyphoto">✳</div><div class="productmeta"><div class="productname"></div><div class="productsub">Nuovo capo · Demo</div></div>';
-el.querySelector('.productname').textContent=n;
-$('wardrobe').prepend(el);
-closeModal();
-go('armadio');
-}
-function booking(){
-$('modalbody').innerHTML='<div class="eyebrow">YOUR FIRST APPOINTMENT</div><h1>Parliamone.</h1><p class="intro">Lascia una richiesta dimostrativa per la tua esperienza Abbina a Milano.</p><label class="muted">Nome</label><input id="bname" placeholder="Il tuo nome"><label class="muted">Preferenza</label><select id="bwhen"><option>Mattina</option><option>Pomeriggio</option><option>Weekend</option></select><button class="btn" onclick="confirmBooking()">INVIA RICHIESTA DEMO</button>';
-}
-function confirmBooking(){
-const n=$('bname').value.trim();
-if(!n){$('bname').focus();return}
-$('modalbody').innerHTML='<h1>Grazie, '+n+'.</h1><p class="intro">Richiesta simulata: nessun appuntamento è stato prenotato.</p><button class="btn" onclick="closeModal()">CHIUDI</button>';
-}
-$('date').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+render();
 </script>
 </body>
 </html>
