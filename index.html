@@ -1,1 +1,276 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f3ee">
+<title>ABBINA — Your private wardrobe</title>
+<style>
+:root{--bg:#f6f3ee;--paper:#fbfaf7;--ink:#24221f;--muted:#817b73;--line:#ded9d1;--soft:#ebe6de;--dark:#24221f;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px}
+button,input{font:inherit}
+button{cursor:pointer}
+.top{height:82px;padding:0 4.2vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(246,243,238,.96);z-index:5}
+.logo{font:38px var(--serif);letter-spacing:.13em}
+.nav{display:flex;gap:30px}
+.nav button,.mobile-nav button{background:none;border:0;color:var(--muted);padding:10px 0}
+.nav button.active{color:var(--ink);border-bottom:1px solid var(--ink)}
+.top-actions{display:flex;gap:18px;font-size:20px}
+.wrap{max-width:1500px;margin:auto;padding:42px 4.2vw 100px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;color:var(--muted);font-size:10px;margin-bottom:14px}
+.hero h1{font:clamp(38px,5vw,66px)/.98 var(--serif);font-weight:400;letter-spacing:-.04em;margin:0}
+.hero h1 em{font-weight:400}
+.hero p{color:var(--muted);margin:14px 0 0}
+.search{width:min(360px,100%);border:1px solid #cfc8bf;border-radius:30px;padding:14px 18px;background:transparent;outline:none}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:26px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #cfc8bf;background:transparent;border-radius:30px;padding:10px 17px;color:#625d56}
+.chip.active{background:var(--dark);color:white;border-color:var(--dark)}
+.sort{border:0;background:transparent;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}
+.item{min-width:0}
+.visual{height:250px;background:linear-gradient(145deg,#eee9e2,#e3ddd5);border-radius:5px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.visual svg{width:78%;height:84%;filter:drop-shadow(0 10px 9px #00000012)}
+.heart{position:absolute;right:11px;top:10px;border:0;background:#f7f4efc9;border-radius:50%;width:30px;height:30px;font-size:17px}
+.heart.on{color:#8b5147}
+.item h3{font:17px var(--serif);font-weight:400;margin:10px 0 4px}
+.meta{color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.side{border-left:1px solid var(--line);padding-left:22px}
+.side h2{font:24px var(--serif);font-weight:400;margin:0 0 18px}
+.side button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 0;color:var(--ink)}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 0;color:var(--muted)}
+.stat b{font:24px var(--serif);color:var(--ink);font-weight:400}
+.panel{background:var(--paper);border:1px solid var(--line);padding:28px;border-radius:4px}
+.page-title{font:42px var(--serif);font-weight:400;margin:0 0 12px}
+.muted{color:var(--muted);line-height:1.7}
+.outfit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
+.outfit{background:var(--paper);padding:15px;border:1px solid var(--line)}
+.outfit-art{height:230px;background:var(--soft);display:flex;align-items:center;justify-content:center;font:20px var(--serif);color:#756d63}
+.outfit h3{font:20px var(--serif);font-weight:400;margin:14px 0 5px}
+.chat{max-width:720px}
+.bubble{padding:18px 20px;background:var(--soft);margin:18px 0;line-height:1.6}
+.chatrow{display:flex;gap:8px;margin-top:20px}
+.chatrow input{flex:1;padding:14px;border:1px solid var(--line);background:var(--paper)}
+.primary{background:var(--dark);color:white;border:0;padding:14px 20px}
+.missing{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.missing article{padding:20px;background:var(--paper);border:1px solid var(--line)}
+.missing h3{font:21px var(--serif);font-weight:400}
+.hidden{display:none!important}
+.mobile-nav{display:none}
+@media(max-width:900px){.nav{gap:14px}.layout{grid-template-columns:1fr}.side{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.visual{height:220px}}
+@media(max-width:620px){
+.top{height:65px;padding:0 18px}.logo{font-size:29px}.nav{display:none}.top-actions{font-size:18px}
+.wrap{padding:30px 17px 100px}.hero{display:block}.hero h1{font-size:46px}
+.search{margin-top:24px;width:100%}.toolbar{display:block}
+.chips{flex-wrap:nowrap;overflow:auto;padding-bottom:8px}
+.chip{white-space:nowrap;padding:9px 14px}.sort{margin-top:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+.visual{height:220px}.item h3{font-size:16px}
+.outfit-grid,.missing{grid-template-columns:1fr}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#f8f6f2;border-top:1px solid var(--line);justify-content:space-around;padding:11px 5px calc(11px + env(safe-area-inset-bottom));z-index:6}
+.mobile-nav button{font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted)}
+.mobile-nav span{font-size:18px}.panel{padding:20px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="logo">ABBINA</div>
+<nav class="nav">
+<button class="active" data-page="wardrobe">My Wardrobe</button>
+<button data-page="outfits">Outfits</button>
+<button data-page="ask">Ask Abbina</button>
+<button data-page="missing">Missing Pieces</button>
+<button data-page="insights">Wardrobe Insights</button>
+</nav>
+<div class="top-actions"><span>♡</span><span>◯</span></div>
+</header>
+
+<main class="wrap">
+<section id="wardrobe" class="page">
+<div class="hero">
+<div>
+<div class="eyebrow">A considered wardrobe</div>
+<h1>Your wardrobe,<br><em>beautifully considered.</em></h1>
+<p>30 pieces · A little more intention, every day.</p>
+</div>
+<input id="search" class="search" placeholder="⌕  Search your wardrobe...">
+</div>
+<div class="toolbar">
+<div class="chips" id="filters">
+<button class="chip active" data-filter="All">All</button>
+<button class="chip" data-filter="Tops">Tops</button>
+<button class="chip" data-filter="Bottoms">Bottoms</button>
+<button class="chip" data-filter="Outerwear">Outerwear</button>
+<button class="chip" data-filter="Bags">Bags</button>
+<button class="chip" data-filter="Shoes">Shoes</button>
+<button class="chip" data-filter="Knitwear">Knitwear</button>
+</div>
+<button class="sort" id="favOnly">♡ Favourites</button>
+</div>
+<div class="layout">
+<div><div class="grid" id="items"></div></div>
+<aside class="side">
+<h2>Your wardrobe</h2>
+<div class="stat"><span>Pieces</span><b>30</b></div>
+<div class="stat"><span>Favourites</span><b id="favCount">0</b></div>
+<div class="stat"><span>Outfits created</span><b>12</b></div>
+<h2 style="margin-top:28px">Quick actions</h2>
+<button data-go="outfits">Create an outfit ↗</button>
+<button data-go="ask">Ask Abbina ↗</button>
+<button data-go="missing">Find missing pieces ↗</button>
+<button data-go="insights">View insights ↗</button>
+</aside>
+</div>
+</section>
+
+<section id="outfits" class="page hidden">
+<div class="eyebrow">Made from what you own</div>
+<h1 class="page-title">Outfits, thoughtfully combined.</h1>
+<p class="muted">A few ideas to make more of the pieces already in your wardrobe.</p>
+<div class="outfit-grid">
+<article class="outfit"><div class="outfit-art">01 · THE CITY EDIT</div><h3>Quiet confidence</h3><p class="muted">Black tailoring, fine knitwear and understated accessories.</p></article>
+<article class="outfit"><div class="outfit-art">02 · THE SOFT EDIT</div><h3>Soft structure</h3><p class="muted">Warm neutrals, relaxed proportions and refined layers.</p></article>
+<article class="outfit"><div class="outfit-art">03 · THE WEEKEND EDIT</div><h3>Off-duty, elevated</h3><p class="muted">Denim, leather and timeless everyday essentials.</p></article>
+</div>
+</section>
+
+<section id="ask" class="page hidden">
+<div class="eyebrow">Your personal wardrobe assistant</div>
+<h1 class="page-title">Ask Abbina.</h1>
+<p class="muted">Tell me where you're going, how you want to feel, or what you're struggling to wear.</p>
+<div class="panel chat">
+<div class="bubble">Hello. Let's make the most of what you already own. What are we dressing for today?</div>
+<div id="chatlog"></div>
+<div class="chatrow"><input id="chatinput" placeholder="e.g. I need an outfit for dinner..."><button class="primary" id="send">Send</button></div>
+</div>
+</section>
+
+<section id="missing" class="page hidden">
+<div class="eyebrow">Buy less, choose well</div>
+<h1 class="page-title">The pieces you're missing.</h1>
+<p class="muted">Only considered additions that help you create more combinations with what you already own.</p>
+<div class="missing">
+<article><div class="eyebrow">01 · Wardrobe essential</div><h3>A refined black belt</h3><p class="muted">To define relaxed tailoring and bring structure to dresses.</p></article>
+<article><div class="eyebrow">02 · Versatility</div><h3>A minimal leather flat</h3><p class="muted">An easy alternative to heels, without compromising the look.</p></article>
+<article><div class="eyebrow">03 · Layering</div><h3>A fine ivory knit</h3><p class="muted">A soft layer that works across seasons.</p></article>
+</div>
+</section>
+
+<section id="insights" class="page hidden">
+<div class="eyebrow">Know what you own</div>
+<h1 class="page-title">Your wardrobe, in perspective.</h1>
+<div class="missing">
+<article><div class="eyebrow">Wardrobe used</div><h3>68%</h3><p class="muted">Your most-worn pieces are building the foundation of your style.</p></article>
+<article><div class="eyebrow">Not worn recently</div><h3>9 pieces</h3><p class="muted">Let's understand why they have been left behind.</p></article>
+<article><div class="eyebrow">Most versatile category</div><h3>Tailoring</h3><p class="muted">Your blazers and trousers work across the most occasions.</p></article>
+</div>
+</section>
+</main>
+
+<nav class="mobile-nav">
+<button data-page="wardrobe"><span>⌂</span>Wardrobe</button>
+<button data-page="outfits"><span>♧</span>Outfits</button>
+<button data-page="ask"><span>✧</span>Ask</button>
+<button data-page="missing"><span>＋</span>Missing</button>
+<button data-page="insights"><span>▥</span>Insights</button>
+</nav>
+
+<script>
+const products=[
+['Oversized black blazer','Outerwear','Black','blazer'],
+['Soft beige trench coat','Outerwear','Beige','coat'],
+['Chocolate suede jacket','Outerwear','Brown','jacket'],
+['Black leather jacket','Outerwear','Black','jacket'],
+['Ivory fine-knit sweater','Knitwear','Ivory','sweater'],
+['Black fitted turtleneck','Knitwear','Black','sweater'],
+['Chocolate knit top','Knitwear','Brown','sweater'],
+['Ivory sculptural top','Tops','Ivory','top'],
+['Black minimal tank','Tops','Black','top'],
+['Draped ivory blouse','Tops','Ivory','top'],
+['Black tailored trousers','Bottoms','Black','trousers'],
+['Chocolate wide-leg trousers','Bottoms','Brown','trousers'],
+['Dark straight denim','Bottoms','Denim','trousers'],
+['Ivory midi skirt','Bottoms','Ivory','skirt'],
+['Black leather maxi skirt','Bottoms','Black','skirt'],
+['Chocolate suede midi skirt','Bottoms','Brown','skirt'],
+['Black slip dress','Tops','Black','dress'],
+['Ivory knit dress','Knitwear','Ivory','dress'],
+['Structured black waistcoat','Tops','Black','top'],
+['Soft beige shirt','Tops','Beige','top'],
+['Dark brown leather tote','Bags','Brown','bag'],
+['Black sculptural shoulder bag','Bags','Black','bag'],
+['Chocolate suede hobo bag','Bags','Brown','bag'],
+['Minimal ivory shoulder bag','Bags','Ivory','bag'],
+['Black pointed slingbacks','Shoes','Black','shoe'],
+['Chocolate leather loafers','Shoes','Brown','shoe'],
+['Minimal black belt','Accessories','Black','belt'],
+['Sculptural gold earrings','Accessories','Gold','jewelry'],
+['Long black wool coat','Outerwear','Black','coat'],
+['Ivory tailored blazer','Outerwear','Ivory','blazer']
+];
+
+let filter='All',favorites=new Set(),onlyFav=false;
+
+function art(type,color){
+let c={'Black':'#242321','Brown':'#594638','Chocolate':'#4a352a','Beige':'#c6b7a0','Ivory':'#e9e3d8','Denim':'#343b45','Gold':'#b49a62'}[color]||'#aaa';
+let paths={
+blazer:'<path d="M38 17 50 30 62 17 77 91 62 96 50 54 38 96 23 91Z"/><path d="M38 17 50 30 45 45 50 54 55 45 62 17" fill="#ffffff" opacity=".16"/><path d="M50 30v56" stroke="#ffffff" opacity=".35"/>',
+coat:'<path d="M38 12 50 24 62 12 74 94 26 94Z"/><path d="M38 12 50 24 44 43 50 51 56 43 62 12" fill="#fff" opacity=".2"/><path d="M50 24v68" stroke="#fff" opacity=".3"/>',
+jacket:'<path d="M38 17 50 28 62 17 75 91 25 91Z"/><path d="M38 17 50 28 44 45 50 53 56 45 62 17" fill="#fff" opacity=".18"/>',
+sweater:'<path d="M35 22 50 30 65 22 77 42 68 51 65 91 35 91 32 51 23 42Z"/><path d="M35 22 50 30 65 22" fill="none" stroke="#fff" opacity=".3"/>',
+top:'<path d="M38 20 50 27 62 20 73 38 65 45 64 91 36 91 35 45 27 38Z"/>',
+trousers:'<path d="M31 13H69L66 91H53L50 42 47 91H34Z"/><path d="M31 13H69" stroke="#fff" opacity=".3"/>',
+skirt:'<path d="M36 15H64L75 92H25Z"/>',
+dress:'<path d="M39 14 50 22 61 14 67 43 76 94H24L33 43Z"/>',
+bag:'<path d="M27 39Q27 31 35 31H65Q73 31 73 39V85H27Z"/><path d="M39 34Q39 12 50 12Q61 12 61 34" fill="none" stroke="#5d554c" stroke-width="4"/>',
+shoe:'<path d="M20 68Q39 69 47 49L57 62Q64 68 83 70V83H20Z"/>',
+belt:'<rect x="20" y="42" width="60" height="16" rx="4"/><rect x="45" y="38" width="12" height="24" rx="2" fill="none" stroke="#b49a62" stroke-width="3"/>',
+jewelry:'<circle cx="50" cy="48" r="17" fill="none" stroke="#b49a62" stroke-width="5"/><circle cx="50" cy="72" r="5"/>'
+};
+return `<svg viewBox="0 0 100 110" aria-hidden="true"><g fill="${c}" stroke="#211f1c" stroke-opacity=".12" stroke-width="1.2">${paths[type]||paths.top}</g></svg>`;
+}
+
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let list=products.map((p,i)=>({...p,i})).filter(p=>(filter==='All'||p[1]===filter)&&(!onlyFav||favorites.has(p.i))&&p[0].toLowerCase().includes(q));
+document.getElementById('items').innerHTML=list.map(p=>`<article class="item"><div class="visual">${art(p[3],p[2])}<button class="heart ${favorites.has(p.i)?'on':''}" data-heart="${p.i}" aria-label="Add to favourites">${favorites.has(p.i)?'♥':'♡'}</button></div><h3>${p[0]}</h3><div class="meta">${p[1]} · ${p[2]}</div></article>`).join('')||'<p class="muted">No pieces found.</p>';
+document.getElementById('favCount').textContent=favorites.size;
+document.querySelectorAll('[data-heart]').forEach(b=>b.onclick=()=>{let i=+b.dataset.heart;favorites.has(i)?favorites.delete(i):favorites.add(i);render()});
+}
+
+document.getElementById('search').addEventListener('input',render);
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+filter=b.dataset.filter;
+document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
+render();
+});
+document.getElementById('favOnly').onclick=()=>{
+onlyFav=!onlyFav;
+document.getElementById('favOnly').textContent=onlyFav?'♥ Favourites on':'♡ Favourites';
+render();
+};
+
+function go(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==page));
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+document.getElementById('send').onclick=()=>{
+let input=document.getElementById('chatinput'),v=input.value.trim();
+if(!v)return;
+let log=document.getElementById('chatlog');
+log.innerHTML+=`<div class="bubble"><b>You</b><br>${v.replace(/[<>]/g,'')}</div><div class="bubble"><b>Abbina</b><br>I'd start with a piece you already love. Try pairing your black tailoring with an ivory knit, then keep the accessories simple. What occasion is it for?</div>`;
+input.value='';
+};
+render();
+</script>
+</body>
+</html>
